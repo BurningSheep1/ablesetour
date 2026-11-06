@@ -63,8 +63,12 @@ dec drop 3 --by 9 -m "Grund"                        # vollständig ersetzt
 ```
 
 - Titel nennt das Ergebnis („PostgreSQL als Datenbank“), keine Frage.
-- `--on` setzt die Grundlagen: Entscheidungen, deren Änderung diese hier
-  infrage stellen würde.
+- `--on` setzt die Grundlagen: nur Entscheidungen, deren Änderung diese
+  hier wahrscheinlich ungültig machen würde, nicht schon solche zum selben
+  Thema. Jede Grundlage setzt diese Entscheidung bei einer Änderung auf
+  „zu prüfen“; im Zweifel weglassen. Beispiel: „Login per Magic Link“
+  basiert auf „E-Mail-Versand über Postmark“, aber nicht auf „Python als
+  Backend“.
 - `--files` nennt Dateien oder Ordner, in denen die Entscheidung umgesetzt
   ist (auch `datei:symbol`), wenn sich das klar eingrenzen lässt. `dec check`
   meldet, wenn eine davon verschwindet; nachtragen mit `dec edit <nr> --files …`.
@@ -99,6 +103,7 @@ seiner Zustimmung `dec confirm <nr> -m "Warum"`, dann kommt die Bestätigung
 in denselben Commit. Passt eine nicht mehr, das sagen und mit dem Nutzer
 klären. In der Antwort nennen, was festgehalten wurde, z. B.
 „Festgehalten als #9, #4 bestätigt“. Wurden Dateien geändert, aber keine
-Entscheidung festgehalten, kurz sagen, warum, z. B. „Keine Entscheidung
-festgehalten: reiner Bugfix“.
+Entscheidung festgehalten, kurz sagen, warum, und zwar mit genau diesen
+Worten samt Doppelpunkt, z. B. „Keine Entscheidung festgehalten: reiner
+Bugfix“.
 <!-- dec:end -->
