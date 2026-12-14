@@ -75,7 +75,7 @@ Für einen Messestand gibt es im Ordner [`messe/`](messe/) eine eigene Fassung: 
 1. **Anfahrt**: kurze Fahrt durchs Viertel mit Ampeln, einem Blitzer und einem Zebrastreifen, am Ende einparken.
 2. **Lindenweg 4**: das Einfamilienhaus mit sechs Geräten und Hund Bruno.
 
-Gewertet wird die Gesamtzeit beider Teile (jeweils Laufzeit + Strafzeit). Zwischen den Teilen zeigt ein kurzes Zwischenbild die Zwischenzeit, danach geht es von selbst weiter.
+Gewertet wird die Gesamtzeit beider Teile (jeweils Laufzeit + Strafzeit). Ränge wie im normalen Spiel gibt es hier nicht, es zählt nur der Platz in der Bestenliste. Zwischen den Teilen zeigt ein kurzes Zwischenbild die Zwischenzeit, danach geht es von selbst weiter.
 
 **Bestenliste:** Der Startbildschirm zeigt die zehn besten Touren, abwechselnd von heute und gesamt. Nach jeder Tour kann man seinen Namen eintragen. Gespeichert werden alle Läufe im Browser (`localStorage`, Schlüssel `ablesetour.messe.laeufe`), auch die ohne Namen; in der Bestenliste stehen nur Läufe mit Namen.
 

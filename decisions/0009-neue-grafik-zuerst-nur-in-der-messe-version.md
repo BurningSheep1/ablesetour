@@ -2,7 +2,7 @@
 status: entschieden
 version: 2
 datum: 2026-12-14
-basiert-auf: 7@v1
+basiert-auf: 7@v2
 tags: grafik
 betrifft: messe/Ablesetour-Messe.html, messe/bilder.js, messe/three-effekte.js
 ---
@@ -27,6 +27,8 @@ Fertige glTF-Modelle laden (Stilmix, braucht Lader und eingebettete Dateien wege
 
 ## Verlauf
 
+- 2026-12-14 · bestätigt nach Änderung von #7 v2 · Manuel
+  > Notiz: Grafik unabhängig von den Rängen
 - 2026-12-14 · bearbeitet: Betrifft · Manuel
 - 2026-12-14 · v2 neu entschieden · Manuel
   > vorher (v1): Die Messe-Version bekommt eine überarbeitete Darstellung, weiterhin vollständig im Code erzeugt: abgerundete Bauteile, Spielzeugfiguren mit Gesicht, Fahrzeuge mit Glanzlack, Glas und Felgen, Canvas-Texturen für Dielen, Fliesen, Putz, Gras, Asphalt und Fensterreihen, Sockelleisten, Gegenlicht. Die Desktop-Datei bleibt vorerst beim alten Aussehen.

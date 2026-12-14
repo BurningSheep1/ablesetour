@@ -28,6 +28,8 @@ Ranglisten gelten nur pro Gerät und Browser und gehen beim Löschen der Browser
 ## Verlauf
 
 - 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel
+  > Notiz: README: nur Messe-Abschnitt (keine Ränge) geändert, Desktop-Version unverändert
+- 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel
   > Notiz: Speicherung unverändert
 - 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel
   > Notiz: Speicherung unverändert

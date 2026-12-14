@@ -733,9 +733,8 @@ const LEVELS=[
   "           E   "],
   npcs:[{kind:'dog',path:[[7,7],[7,13],[8,13],[8,7]],speed:2.5,mode:'loop'}]}
 ];
-/* Die Messe-Tour: Indizes in LEVELS, Gesamt-Schwellen für den Rang */
+/* Die Messe-Tour: Indizes in LEVELS (Ränge und Zeitschwellen werden hier nicht genutzt) */
 const TOUR=LEVELS.map((L,i)=>L.messe?i:-1).filter(i=>i>=0);
-const TOUR_PAR=[0,1,2].map(j=>TOUR.reduce((a,i)=>a+LEVELS[i].par[j],0));
 const SAY={
   frau:['Vorsicht, mein Kaffee!','Haben Sie einen Termin?','Schuhe aus, bitte!'],
   mann:['Der Zähler ist im Keller!','Ich hab Nachtschicht!','Nicht so stürmisch!'],
@@ -894,7 +893,7 @@ function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}}
 /* ---------- three.js Grundgerüst ---------- */
 const canvas=$('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.setClearColor(0x0e2a2f,1);
@@ -1281,7 +1280,7 @@ function buildLevel(i){
 
 const bildTexCache={};
 function bildTex(k){if(!BILD[k])return null;if(bildTexCache[k])return bildTexCache[k];
-  const t=new THREE.Texture();const im=new Image();im.onload=()=>{t.image=im;t.needsUpdate=true;};im.src=BILD[k];
+  const t=new THREE.Texture();const im=new Image();im.onload=()=>{t.image=im;t.needsUpdate=true;try{renderer.initTexture&&renderer.initTexture(t);}catch(e){}};im.src=BILD[k];
   t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return bildTexCache[k]=t;}
 function decorate(lv,g,info,room,R){
   const grp=lv.grp,rows=g.length,cols=g[0].length;
@@ -1295,9 +1294,9 @@ function decorate(lv,g,info,room,R){
     for(let i=cand.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[cand[i],cand[j]]=[cand[j],cand[i]];}
     const used=[];
     for(const q of cand){if(used.length>=pics.length)break;if(used.some(u=>Math.hypot(u.r-q.r,u.c-q.c)<3.5))continue;used.push(q);}
-    used.forEach((q,i)=>{const k=pics[i],tall=k==='bild-formen'||k==='bild-blatt',pw=tall?.36:.52,ph=tall?.48:.39;
-      const o=new THREE.Group();o.position.set(q.c*T+q.nx*T/2,.44,q.r*T+q.nz*T/2);o.rotation.y=q.nx?Math.PI/2:0;grp.add(o);
-      rBox(o,pw+.08,ph+.08,.04,k==='bild-hund'?0xf4f1ea:0x3b2f28,0,0,.02,.015,false);
+    used.forEach((q,i)=>{const k=pics[i],tall=k==='bild-formen'||k==='bild-blatt',pw=tall?.5:.86,ph=tall?.6:.6;
+      const o=new THREE.Group();o.position.set(q.c*T+q.nx*T/2,.43,q.r*T+q.nz*T/2);o.rotation.y=q.nx?Math.PI/2:0;grp.add(o);
+      rBox(o,pw+.07,ph+.07,.04,k==='bild-hund'?0xf4f1ea:0x3b2f28,0,0,.02,.015,false);
       const m=new THREE.MeshLambertMaterial({map:bildTex(k)});lv.disp.push(m);
       const pl=new THREE.Mesh(planeGeo(pw,ph),m);pl.position.z=.045;o.add(pl);});
   }
@@ -2736,7 +2735,6 @@ const ui={hud:$('hud'),time:$('hudTime'),pen:$('hudPen'),addr:$('hudAddr'),chips
 const screens=['scrMenu','scrStage','scrPause','scrResult','scrAdmin'];
 function show(id){screens.forEach(s=>$(s).hidden=s!==id);}
 function fmt(t){t=Math.round(Math.max(0,t)*10)/10;const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1).replace('.',',');}
-function rank(total,par){return total<=par[0]?{n:'Obermonteur',c:'#36b86c'}:total<=par[1]?{n:'Monteur',c:'#17a59b'}:total<=par[2]?{n:'Azubi',c:'#ff7a1a'}:{n:'Praktikant',c:'#e5483b'};}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');}
 
 /* ---------- Messe: Leerlauf, Startbildschirm, Tour ---------- */
@@ -2750,7 +2748,7 @@ function renderBoard(){
   const l=boardList(boardView).slice(0,10);
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.v===boardView));
   $('lbList').innerHTML=l.length?l.map((r,k)=>'<li style="--k:'+k+'"'+(fresh&&r.id===fresh?' class="fresh"':'')+'><span class="pl">'+(k+1)+'</span><span class="nm">'+esc(r.n)+
-    '<small>'+(boardView==='gesamt'?fmtDay(dayOf(r.ts))+', ':'')+fmtClock(r.ts)+' Uhr · '+rank(r.t,TOUR_PAR).n+'</small></span><span class="tm">'+fmt(r.t)+'</span></li>').join(''):
+    '<small>'+(boardView==='gesamt'?fmtDay(dayOf(r.ts))+', ':'')+fmtClock(r.ts)+' Uhr</small></span><span class="tm">'+fmt(r.t)+'</span></li>').join(''):
     '<li class="empty">'+(boardView==='heute'?'Heute ist noch niemand gefahren. Sei die oder der Erste!':'Noch keine Einträge.')+'</li>';
   const n=RUNS.filter(r=>boardView==='gesamt'||dayOf(r.ts)===todayKey()).length;
   $('lbFoot').textContent=n?(n===1?'1 Tour':n+' Touren')+(boardView==='heute'?' heute':' insgesamt'):'';
@@ -2804,7 +2802,8 @@ function resetPlayer(){
 function startCountdown(){
   if(!S.tour)S.tour={stage:0,res:[]};
   /* Fahrt immer frisch aufbauen: im Startbildschirm fährt der Verkehr weiter */
-  if(!level||level.i!==S.idx||level.used||level.drive)buildLevel(S.idx);
+  if(!level||level.i!==S.idx||level.used||(level.drive&&level.city.veh.some(o=>!o.isPlayer&&Math.hypot(o.x-level.exit.x,o.z-level.exit.z)<9)))buildLevel(S.idx);
+  renderer.compile(scene,camera);
   level.used=true;
   resetPlayer();idleT=0;
   S.run=0;S.pen=0;S.hits=0;S.done={W:0,H:0,R:0,G:0,L:0,P:0};S.allDone=false;S.cd=3;S.hintT=0;S.moved=false;S.paperHint=false;S.waterHint=false;
@@ -2836,6 +2835,10 @@ function stageDone(res){
 }
 $('scrStage').addEventListener('pointerdown',()=>{if(S.state==='stage'){clearTimeout(stageDone.h);startCountdown();}});
 
+/* Stempel: nur für die ersten drei Plätze des Tages (Ränge gibt es in der Messe-Version nicht) */
+function showStamp(r){const pt=placeOf(r,'heute'),stp=$('rStamp');stp.hidden=pt>3;if(pt>3)return;
+  stp.textContent=pt===1?'Tagesbester':'Platz '+pt;stp.style.setProperty('--c',['#c9971a','#7d8a90','#b06a35'][pt-1]);
+  stp.style.animation='none';void stp.offsetWidth;stp.style.animation='';}
 function updatePlaceText(r){
   const pt=placeOf(r,'heute'),pg=placeOf(r,'gesamt');
   $('rPlace').textContent=(r.n?'':'Das wäre ')+'Platz '+pt+' heute'+(pg!==pt?' · '+pg+' gesamt':'');
@@ -2853,13 +2856,13 @@ function finishTour(){
   const r={id:newId(),n:'',t:Math.round(total*10)/10,fahrt:Math.round(res[0].total*10)/10,haus:Math.round((res[1]?res[1].total:0)*10)/10,
     pen:res.reduce((a,x)=>a+x.pen,0),hits:res.reduce((a,x)=>a+x.hits,0),ts:new Date().toISOString()};
   RUNS.push(r);saveRuns();S.lastRun=r;
-  const rk=rank(total,TOUR_PAR),rec=total<prevBest;
+  const rec=total<prevBest;
   setTimeout(()=>say(rec?'rekord':'ziel',true),500);
   ui.hud.hidden=true;ui.act.hidden=true;ui.joy.hidden=true;ui.joyHint.hidden=true;ui.toast.hidden=true;
   $('rTotal').textContent=fmt(total);$('rDrive').textContent=fmt(r.fahrt);$('rHouse').textContent=fmt(r.haus);
   $('rPen').textContent='+'+r.pen+' s';$('rHits').textContent=r.hits;
   $('rRecord').textContent=prevBest===Infinity?'Erste Tour des Tages':'Neuer Tagesrekord';$('rRecord').hidden=!rec;
-  const stp=$('rStamp');stp.textContent=rk.n;stp.style.setProperty('--c',rk.c);stp.style.animation='none';void stp.offsetWidth;stp.style.animation='';
+  showStamp(r);
   $('rForm').hidden=false;$('rFormLbl').textContent='Trag dich in die Bestenliste ein';$('rName').value='';
   updatePlaceText(r);showResultBoard(r);
   idleT=0;S.state='result';show('scrResult');
@@ -3438,7 +3441,7 @@ const FX=(()=>{
       'vec2 d=vUv-.5;c.rgb*=1.0-vig*smoothstep(.35,.85,length(d*vec2(1.1,1.0)));c.rgb+=vec3(.012,.008,0.0);gl_FragColor=c;}'};
   fx.build=()=>{
     if(!fx.ok||fx.comp)return;
-    const w=innerWidth,h=innerHeight,pr=renderer.getPixelRatio();
+    const w=innerWidth,h=innerHeight,pr=Math.min(1.25,renderer.getPixelRatio());
     const rt=renderer.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget?new THREE.WebGLMultisampleRenderTarget(w*pr,h*pr):undefined;
     fx.comp=new THREE.EffectComposer(renderer,rt);
     fx.comp.addPass(new THREE.RenderPass(scene,camera));
@@ -3452,7 +3455,7 @@ const FX=(()=>{
     fx.comp.addPass(new THREE.ShaderPass(GRADE));
     fx.size();
   };
-  fx.size=()=>{if(fx.comp){fx.comp.setPixelRatio(renderer.getPixelRatio());fx.comp.setSize(innerWidth,innerHeight);}};
+  fx.size=()=>{if(fx.comp){fx.comp.setPixelRatio(Math.min(1.25,renderer.getPixelRatio()));fx.comp.setSize(innerWidth,innerHeight);}};
   fx.render=()=>fx.comp.render();
   fx.set=v=>{want=v;try{localStorage.setItem('ablesetour.messe.effekte',v?'an':'aus');}catch(e){}if(v)fx.build();fx.on=v&&!!fx.comp;slow=0;};
   /* Wird es dauerhaft ruckelig (unter ~30 Bilder/s), schalten sich die Effekte für diese Sitzung ab */
@@ -3514,6 +3517,11 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
+/* Vorwärmen: beide Teile der Tour einmal bauen, Shader übersetzen und je ein Bild rendern,
+   damit das Spiel beim ersten Start nicht hängt (Shader, Texturen, Schattenkarten, Effekt-Puffer) */
+function prewarm(i){buildLevel(i);resetPlayer();camTarget.set(P.pos.x,0,P.pos.z);updateCamera(0);
+  try{renderer.compile(scene,camera);if(FX.on)FX.render();else renderer.render(scene,camera);}catch(e){}}
+TOUR.slice().reverse().forEach(prewarm);
 toMenu();
 /* Nur für automatische Tests (?test): Zugriff auf Spielzustand */
 if(/[?&]test\b/.test(location.search))window.__T={S,P,LEVELS,TOUR,RUNS:()=>RUNS,finish,get level(){return level;},backupText,importBackup,parkDone:()=>{const C=level.city;parkDone(C,C.bays[0]);},zoom:z=>{TEST_ZOOM=z;camera.zoom=z;},snap:()=>{camTarget.set(P.pos.x,0,P.pos.z);},FX};

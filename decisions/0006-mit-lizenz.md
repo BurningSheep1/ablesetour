@@ -23,6 +23,8 @@ Freizügig und kurz; wer möchte, darf das Spiel weitergeben und verändern.
 ## Verlauf
 
 - 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel
+  > Notiz: README: nur Messe-Abschnitt (keine Ränge) geändert, Desktop-Version unverändert
+- 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel
   > Notiz: Neue Dateien: three.js (MIT) und eigene Bilder
 - 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel
   > Notiz: Lizenz unverändert

@@ -2,7 +2,7 @@
 status: entschieden
 version: 1
 datum: 2026-12-14
-basiert-auf: 5@v1, 7@v1
+basiert-auf: 5@v1, 7@v2
 tags: daten
 betrifft: messe/Ablesetour-Messe.html
 ---
@@ -31,6 +31,8 @@ CSV-Export (in Excel je nach Ländereinstellung unlesbar, Umlaute); reines JSON 
 
 ## Verlauf
 
+- 2026-12-14 · bestätigt nach Änderung von #7 v2 · Manuel
+  > Notiz: Ränge spielen für die Speicherung keine Rolle
 - 2026-12-14 · Code geprüft: messe/Ablesetour-Messe.html (nicht committet) · Manuel
   > Notiz: Speicherung unverändert
 - 2026-12-14 · Code geprüft: messe/Ablesetour-Messe.html (nicht committet) · Manuel
