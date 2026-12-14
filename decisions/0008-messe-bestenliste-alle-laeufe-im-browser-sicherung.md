@@ -32,5 +32,7 @@ CSV-Export (in Excel je nach Ländereinstellung unlesbar, Umlaute); reines JSON 
 ## Verlauf
 
 - 2026-12-14 · Code geprüft: messe/Ablesetour-Messe.html (nicht committet) · Manuel
+  > Notiz: Speicherung unverändert
+- 2026-12-14 · Code geprüft: messe/Ablesetour-Messe.html (nicht committet) · Manuel
   > Notiz: Messe-Datei: nur Grafik und Test-Hooks, Speicherung unverändert
 - 2026-12-14 · v1 entschieden · Manuel

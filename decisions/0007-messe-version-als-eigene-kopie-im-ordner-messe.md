@@ -31,6 +31,8 @@ Messe-Modus per Schalter in der Desktop-Datei (vermischt Kiosk-Logik mit dem nor
 
 ## Verlauf
 
+- 2026-12-14 · Code geprüft: messe/ (nicht committet) · Manuel
+  > Notiz: Weiter ein Ordner ohne Internet, zwei Dateien mehr (bilder.js, three-effekte.js)
 - 2026-12-14 · basiert jetzt auf #3 · Manuel
 - 2026-12-14 · basiert jetzt auf #4 · Manuel
 - 2026-12-14 · v1 entschieden · Manuel

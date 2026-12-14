@@ -302,6 +302,13 @@ h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(52px,16
 .btn.danger{color:var(--alarm);box-shadow:inset 0 0 0 2px var(--alarm)}
 #hudStage{font-family:var(--f-ui);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:rgba(14,42,47,.72);padding:3px 12px;border-radius:999px}
 #confetti{position:fixed;inset:0;z-index:25;pointer-events:none}
+.board{position:relative}
+.mascot{position:absolute;left:-150px;bottom:-26px;height:min(330px,46vh);pointer-events:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));
+  transform-origin:50% 100%;animation:mascotIn .7s cubic-bezier(.2,1.3,.4,1) both .2s,mascotIdle 3.2s ease-in-out infinite 1s;z-index:1}
+@keyframes mascotIn{from{opacity:0;transform:translateY(40px) scale(.9)}}
+@keyframes mascotIdle{50%{transform:rotate(-1.5deg) translateY(-4px)}}
+.board .board-head,.board .lb,.board .lb-foot{position:relative;z-index:2}
+@media (max-width:1100px){.mascot{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -351,6 +358,7 @@ h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(52px,16
       <p class="hint-go" id="goHint">oder Enter drücken</p>
     </div>
     <div class="board">
+      <img class="mascot" id="mascot" alt="" hidden>
       <div class="board-head">
         <h2>Bestenliste</h2>
         <div class="tabs" role="tablist">
@@ -416,7 +424,7 @@ h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(52px,16
     <h2>Bestenliste verwalten</h2>
     <p class="t-note" id="aStat"></p>
     <div class="btns"><button class="btn go" id="aSave">Sicherung herunterladen (.txt)</button></div>
-    <div class="btns"><button class="btn ghost" id="aLoad">Sicherung einlesen</button><input type="file" id="aFile" accept=".txt,text/plain" hidden></div>
+    <div class="btns"><button class="btn ghost" id="aLoad">Sicherung einlesen</button><button class="btn ghost" id="aFx">Bildeffekte: an</button><input type="file" id="aFile" accept=".txt,text/plain" hidden></div>
     <p class="t-note small" id="aMsg"></p>
     <hr class="perf">
     <p class="rk-title">Alle Läufe (neueste zuerst) · Eintrag antippen zum Löschen</p>
@@ -427,7 +435,9 @@ h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(52px,16
 </section>
 
 <script src="three.min.js"></script>
+<script src="three-effekte.js"></script>
 <script src="ansagen.js"></script>
+<script src="bilder.js"></script>
 <script>
 (function(){
 'use strict';
@@ -816,6 +826,7 @@ function importBackup(text){
 let AC=null, muted=false;
 /* Funksprüche der Zentrale (ansagen.js, erzeugt mit der medien-werkstatt); fehlt die Datei, bleibt es still */
 const VOICE=window.ABLESE_VOICE||{};
+const BILD=window.ABLESE_BILDER||{};
 let sayA=null,sayT=0;
 function say(k,force){
   if(muted||!VOICE[k])return;const now=performance.now();
@@ -1192,6 +1203,9 @@ function buildLevel(i){
   });
   grp.add(wl,wc);lv.disp.push(wGeo,wMat,cGeo,cMat);
 
+  /* Wandbilder und Teppiche (Bilder aus der medien-werkstatt, bilder.js) */
+  decorate(lv,g,info,room,R);
+
   /* Inhalte je Kachel */
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
     const ch=g[r][c], x=c*T, z=r*T;
@@ -1265,6 +1279,38 @@ function buildLevel(i){
   level=lv;
 }
 
+const bildTexCache={};
+function bildTex(k){if(!BILD[k])return null;if(bildTexCache[k])return bildTexCache[k];
+  const t=new THREE.Texture();const im=new Image();im.onload=()=>{t.image=im;t.needsUpdate=true;};im.src=BILD[k];
+  t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return bildTexCache[k]=t;}
+function decorate(lv,g,info,room,R){
+  const grp=lv.grp,rows=g.length,cols=g[0].length;
+  const okRoom=(r,c)=>{const ch=g[r]&&g[r][c];if(!ch||'.lc'.indexOf(ch)<0)return false;const tp=info[room[r][c]];return tp&&['wood','hall','nursery','carpet','kitchen'].indexOf(tp.type)>=0;};
+  /* Wandbilder: nur an Wandseiten, die zur Kamera zeigen (Süd- und Ostseite einer Wand) */
+  const pics=['bild-see','bild-hund','bild-formen','bild-blatt'].filter(k=>BILD[k]);
+  if(pics.length){
+    const cand=[];
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if(g[r][c]!=='#')continue;
+      if(okRoom(r+1,c))cand.push({r,c,nx:0,nz:1});if(okRoom(r,c+1))cand.push({r,c,nx:1,nz:0});}
+    for(let i=cand.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[cand[i],cand[j]]=[cand[j],cand[i]];}
+    const used=[];
+    for(const q of cand){if(used.length>=pics.length)break;if(used.some(u=>Math.hypot(u.r-q.r,u.c-q.c)<3.5))continue;used.push(q);}
+    used.forEach((q,i)=>{const k=pics[i],tall=k==='bild-formen'||k==='bild-blatt',pw=tall?.36:.52,ph=tall?.48:.39;
+      const o=new THREE.Group();o.position.set(q.c*T+q.nx*T/2,.44,q.r*T+q.nz*T/2);o.rotation.y=q.nx?Math.PI/2:0;grp.add(o);
+      rBox(o,pw+.08,ph+.08,.04,k==='bild-hund'?0xf4f1ea:0x3b2f28,0,0,.02,.015,false);
+      const m=new THREE.MeshLambertMaterial({map:bildTex(k)});lv.disp.push(m);
+      const pl=new THREE.Mesh(planeGeo(pw,ph),m);pl.position.z=.045;o.add(pl);});
+  }
+  /* Teppiche: unter dem Esstisch und vor dem Sofa */
+  const box=ch=>{let r0=1e9,r1=-1,c0=1e9,c1=-1;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)if(g[r][c]===ch){r0=Math.min(r0,r);r1=Math.max(r1,r);c0=Math.min(c0,c);c1=Math.max(c1,c);}return r1<0?null:{r0,r1,c0,c1};};
+  const rug=(k,cx,cz,w,d,rot)=>{const t=bildTex(k);if(!t)return;const m=new THREE.MeshLambertMaterial({map:t,polygonOffset:true,polygonOffsetFactor:-2});lv.disp.push(m);
+    const pl=new THREE.Mesh(planeGeo(w,d),m);pl.rotation.x=-Math.PI/2;pl.rotation.z=rot||0;pl.position.set(cx,.008,cz);pl.receiveShadow=true;grp.add(pl);};
+  const tb=box('T');
+  if(tb){const w=(tb.c1-tb.c0+1)*T+.9,d=(tb.r1-tb.r0+1)*T+.9;rug('teppich-mitte',(tb.c0+tb.c1)/2*T,(tb.r0+tb.r1)/2*T,Math.max(w,d),Math.min(w,d),w>=d?0:Math.PI/2);}
+  const sb=box('S');
+  if(sb){const wd=wallDir(g,sb.r0,sb.c0),cx=(sb.c0+sb.c1)/2*T-wd.dx*T*1.15,cz=(sb.r0+sb.r1)/2*T-wd.dz*T*1.15,along=(sb.c1-sb.c0)>=(sb.r1-sb.r0);
+    const w=(along?(sb.c1-sb.c0+1):(sb.r1-sb.r0+1))*T*.95;rug('teppich-laeufer',cx,cz,w,T*.95,along?0:Math.PI/2);}
+}
 function buildFurniture(lv,ch,r,c,R){
   const g=lv.g,o=new THREE.Group();o.position.set(c*T,0,r*T);lv.grp.add(o);
   switch(ch){
@@ -2712,6 +2758,7 @@ function renderBoard(){
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;boardView=b.dataset.v;menuSwapT=0;renderBoard();});
 let menuSwapT=0;
 function renderMenu(){
+  const ms=$('mascot');if(BILD.maskottchen&&!ms.src){ms.src=BILD.maskottchen;ms.hidden=false;}
   $('ctrlHelp').innerHTML=DESK?
     '<span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> fahren &amp; laufen</span><span><kbd style="min-width:84px">Leertaste</kbd> halten = arbeiten</span>':
     '<span>Links ziehen: fahren &amp; laufen</span><span>Rechts halten: arbeiten</span>';
@@ -2858,6 +2905,7 @@ function renderAdmin(){
   let last='';try{last=localStorage.getItem(SAVE_KEY)||'';}catch(e){}
   $('aStat').textContent=(RUNS.length===1?'1 Lauf':RUNS.length+' Läufe')+' gespeichert, '+RUNS.filter(r=>r.n).length+' mit Namen. '+
     (last?'Letzte Sicherung: '+fmtDay(dayOf(last))+', '+fmtClock(last)+' Uhr.':'Noch keine Sicherung heruntergeladen.')+(storeOk?'':' Achtung: Speichern im Browser schlägt fehl!');
+  $('aFx').textContent=FX.ok?'Bildeffekte: '+(FX.on?'an':'aus'):'Bildeffekte: nicht verfügbar';
   $('aList').innerHTML=RUNS.slice().sort((a,b)=>b.ts.localeCompare(a.ts)).map(r=>'<li data-id="'+esc(r.id)+'"><span>'+(r.n?esc(r.n):'<i>(ohne Namen)</i>')+'</span><b>'+fmt(r.t)+'</b><span>'+fmtDay(dayOf(r.ts))+' '+fmtClock(r.ts)+'</span></li>').join('')||'<li>Keine Läufe.</li>';
 }
 $('aList').addEventListener('click',e=>{
@@ -2867,6 +2915,7 @@ $('aList').addEventListener('click',e=>{
 });
 $('aSave').onclick=()=>{const n=downloadBackup();renderAdmin();$('aMsg').textContent='Gespeichert als '+n+' (im Download-Ordner).';};
 $('aLoad').onclick=()=>$('aFile').click();
+$('aFx').onclick=()=>{if(!FX.ok)return;FX.set(!FX.on);renderAdmin();$('aMsg').textContent=FX.on?'Bildeffekte an (weiche Schatten, Farbabstimmung).':'Bildeffekte aus: schneller auf schwachen Rechnern.';};
 $('aFile').onchange=e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
   f.text().then(t=>{const r=importBackup(t);renderAdmin();$('aMsg').textContent=r.neu+' Läufe übernommen, '+r.alt+' waren schon da'+(r.bad?', '+r.bad+' unlesbar':'')+'.';})
@@ -3378,12 +3427,47 @@ function updateWorld(dt){
 /* ---------- Kamera ---------- */
 const camTarget=new THREE.Vector3(), want=new THREE.Vector3();
 let viewH=16, TEST_ZOOM=0;
+/* ---------- Bildeffekte: Umgebungsverdeckung (SAO), Farbabstimmung, Vignette ---------- */
+const FX=(()=>{
+  const fx={on:false,ok:!!(THREE.EffectComposer&&THREE.SAOPass),comp:null,sao:null};
+  let want=true;try{want=localStorage.getItem('ablesetour.messe.effekte')!=='aus';}catch(e){}
+  const GRADE={uniforms:{tDiffuse:{value:null},vig:{value:.32},sat:{value:1.1},con:{value:1.05}},
+    vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader:'uniform sampler2D tDiffuse;uniform float vig,sat,con;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);'+
+      'float l=dot(c.rgb,vec3(.299,.587,.114));c.rgb=mix(vec3(l),c.rgb,sat);c.rgb=(c.rgb-.5)*con+.5;'+
+      'vec2 d=vUv-.5;c.rgb*=1.0-vig*smoothstep(.35,.85,length(d*vec2(1.1,1.0)));c.rgb+=vec3(.012,.008,0.0);gl_FragColor=c;}'};
+  fx.build=()=>{
+    if(!fx.ok||fx.comp)return;
+    const w=innerWidth,h=innerHeight,pr=renderer.getPixelRatio();
+    const rt=renderer.capabilities.isWebGL2&&THREE.WebGLMultisampleRenderTarget?new THREE.WebGLMultisampleRenderTarget(w*pr,h*pr):undefined;
+    fx.comp=new THREE.EffectComposer(renderer,rt);
+    fx.comp.addPass(new THREE.RenderPass(scene,camera));
+    fx.sao=new THREE.SAOPass(scene,camera,false,true);
+    Object.assign(fx.sao.params,{saoBias:.5,saoIntensity:.025,saoScale:6,saoKernelRadius:22,saoMinResolution:0,saoBlur:true,saoBlurRadius:6,saoBlurStdDev:3,saoBlurDepthCutoff:.002});
+    /* Schwebende Symbole und durchsichtige Markierungen nicht in die Schattenberechnung nehmen */
+    const saoRender=fx.sao.render.bind(fx.sao),hid=[];
+    fx.sao.render=(...args)=>{scene.traverseVisible(o=>{if(o.isSprite||(o.material&&o.material.transparent)){hid.push(o);}});
+      hid.forEach(o=>o.visible=false);try{saoRender(...args);}finally{hid.forEach(o=>o.visible=true);hid.length=0;}};
+    fx.comp.addPass(fx.sao);
+    fx.comp.addPass(new THREE.ShaderPass(GRADE));
+    fx.size();
+  };
+  fx.size=()=>{if(fx.comp){fx.comp.setPixelRatio(renderer.getPixelRatio());fx.comp.setSize(innerWidth,innerHeight);}};
+  fx.render=()=>fx.comp.render();
+  fx.set=v=>{want=v;try{localStorage.setItem('ablesetour.messe.effekte',v?'an':'aus');}catch(e){}if(v)fx.build();fx.on=v&&!!fx.comp;slow=0;};
+  /* Wird es dauerhaft ruckelig (unter ~30 Bilder/s), schalten sich die Effekte für diese Sitzung ab */
+  let lastT=0,slow=0,acc=0,n=0;
+  fx.watch=now=>{if(!fx.on){lastT=now;return;}const d=now-lastT;lastT=now;if(d>0&&d<500){acc+=d;n++;}
+    if(n>=120){const avg=acc/n;acc=0;n=0;slow=avg>34?slow+1:0;if(slow>=3){fx.on=false;console.log('Effekte wegen Ruckeln aus');}}};
+  try{if(want)fx.build();fx.on=want&&!!fx.comp;}catch(e){fx.ok=false;fx.on=false;}
+  return fx;
+})();
 function resize(){
   const w=innerWidth,h=innerHeight,a=w/h;viewH=a<1?15.5:12;
   renderer.setSize(w,h,false);
   camera.left=-viewH*a/2;camera.right=viewH*a/2;camera.top=viewH/2;camera.bottom=-viewH/2;camera.updateProjectionMatrix();
 }
-addEventListener('resize',resize);resize();
+addEventListener('resize',()=>{resize();FX.size();});resize();
 function updateCamera(dt){
   if(!level)return;
   let z=1;
@@ -3423,7 +3507,8 @@ function frame(now){
     updateWorld(dt);updateFx(dt);updateCamera(dt);
   }
   engineTick();
-  renderer.render(scene,camera);
+  if(FX.on)FX.render();else renderer.render(scene,camera);
+  FX.watch(now);
   updateFloaters(S.state==='pause'?0:dt);
   updateConfetti(dt);updateIdle(dt);
   requestAnimationFrame(frame);
@@ -3431,7 +3516,7 @@ function frame(now){
 
 toMenu();
 /* Nur für automatische Tests (?test): Zugriff auf Spielzustand */
-if(/[?&]test\b/.test(location.search))window.__T={S,P,LEVELS,TOUR,RUNS:()=>RUNS,finish,get level(){return level;},backupText,importBackup,parkDone:()=>{const C=level.city;parkDone(C,C.bays[0]);},zoom:z=>{TEST_ZOOM=z;camera.zoom=z;},snap:()=>{camTarget.set(P.pos.x,0,P.pos.z);}};
+if(/[?&]test\b/.test(location.search))window.__T={S,P,LEVELS,TOUR,RUNS:()=>RUNS,finish,get level(){return level;},backupText,importBackup,parkDone:()=>{const C=level.city;parkDone(C,C.bays[0]);},zoom:z=>{TEST_ZOOM=z;camera.zoom=z;},snap:()=>{camTarget.set(P.pos.x,0,P.pos.z);},FX};
 requestAnimationFrame(frame);
 })();
 </script>

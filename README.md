@@ -88,7 +88,8 @@ Gewertet wird die Gesamtzeit beider Teile (jeweils Laufzeit + Strafzeit). Zwisch
   - **Sicherung einlesen**: übernimmt die Läufe aus einer Sicherung, doppelte werden übersprungen. So lässt sich die Liste auch auf einen anderen Rechner umziehen.
   - einzelne Läufe löschen (z. B. unpassende Namen) und alle Läufe löschen.
 - Die Messe-Version braucht kein Internet: three.js (MIT) liegt als `messe/three.min.js` daneben, die Schriften Barlow, Barlow Condensed und Lilita One (SIL Open Font License) stecken in der HTML-Datei.
-- Die Grafik der Messe-Version ist überarbeitet (abgerundete Spielzeug-Optik, Figuren mit Gesicht, Fahrzeuge mit Glanzlack und Felgen, Texturen für Böden, Gras, Asphalt und Fenster). Alles wird weiterhin im Code erzeugt, es gibt keine Bilddateien.
+- Die Grafik der Messe-Version ist überarbeitet (abgerundete Spielzeug-Optik, Figuren mit Gesicht, Fahrzeuge mit Glanzlack und Felgen, Texturen für Böden, Gras, Asphalt und Fenster). Modelle und Texturen entstehen im Code; dazu kommen Bilder aus der medien-werkstatt (FLUX): das Maskottchen auf dem Startbildschirm, vier Wandbilder und zwei Teppiche im Haus (`messe/bilder.js`).
+- **Bildeffekte:** weiche Schatten in Ecken und unter Möbeln (Umgebungsverdeckung, SAO), Farbabstimmung und Vignette über die Nachbearbeitung von three.js (`messe/three-effekte.js`). Ruckelt das Spiel dauerhaft, schalten sich die Effekte von selbst ab; in der Verwaltung lassen sie sich auch von Hand aus- und einschalten.
 - Die Funksprüche der Zentrale (`messe/ansagen.js`) sind mit der medien-werkstatt am PC erzeugt (Qwen3-TTS, Stimme „kumpel“). Fehlt die Datei, läuft das Spiel ohne Ansagen.
 
 Tipp: Am Ende jedes Messetags die Sicherung herunterladen. Browserdaten löschen oder ein anderes Browserprofil bedeutet sonst eine leere Liste.

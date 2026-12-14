@@ -24,6 +24,8 @@ Eine einzige Zahl ist leicht zu vergleichen und passt zum Thema „so schnell wi
 ## Verlauf
 
 - 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel
+  > Notiz: Wertung unverändert
+- 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel
   > Notiz: Wertung unverändert, nur Grafik geändert
 - 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel
   > Notiz: Normales Spiel unverändert; Messe summiert zwei Aufträge (siehe #7)
