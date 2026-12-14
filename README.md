@@ -66,6 +66,32 @@ Jeder Auftrag hat außerdem eine eigene **Rangliste** mit den zehn schnellsten L
 
 In den Fahrleveln steuerst du den Firmenwagen durch den Verkehr und musst am Ende einen Parkplatz finden.
 
+## Messe-Version
+
+Für einen Messestand gibt es im Ordner [`messe/`](messe/) eine eigene Fassung: `messe/Ablesetour-Messe.html` im Browser öffnen (am besten im Vollbild, `F11`). Den ganzen Ordner mitnehmen, die HTML-Datei allein reicht nicht.
+
+**Ablauf:** Eine feste Tour aus zwei Teilen, zusammen etwa zwei bis drei Minuten:
+
+1. **Anfahrt**: kurze Fahrt durchs Viertel mit Ampeln, einem Blitzer und einem Zebrastreifen, am Ende einparken.
+2. **Lindenweg 4**: das Einfamilienhaus mit sechs Geräten und Hund Bruno.
+
+Gewertet wird die Gesamtzeit beider Teile (jeweils Laufzeit + Strafzeit). Zwischen den Teilen zeigt ein kurzes Zwischenbild die Zwischenzeit, danach geht es von selbst weiter.
+
+**Bestenliste:** Der Startbildschirm zeigt die zehn besten Touren, abwechselnd von heute und gesamt. Nach jeder Tour kann man seinen Namen eintragen. Gespeichert werden alle Läufe im Browser (`localStorage`, Schlüssel `ablesetour.messe.laeufe`), auch die ohne Namen; in der Bestenliste stehen nur Läufe mit Namen.
+
+**Für den Stand:**
+
+- Bleibt ein Lauf 45 Sekunden ohne Eingabe, bricht er ab und das Spiel kehrt zum Start zurück. Der Ergebnisbildschirm geht nach 60 Sekunden von selbst zurück.
+- Mit `Enter` startet die Tour, auf dem Ergebnisbildschirm startet `Enter` die nächste Tour.
+- Die **Verwaltung** öffnet sich mit `Strg` + `Alt` + `B` oder indem man den Titel „Ablesetour“ drei Sekunden gedrückt hält. Dort gibt es:
+  - **Sicherung herunterladen**: eine Textdatei mit Gesamtwertung und Wertung je Tag, lesbar in jedem Editor. Unten steht ein Datenblock, mit dem sich die Sicherung wieder einlesen lässt.
+  - **Sicherung einlesen**: übernimmt die Läufe aus einer Sicherung, doppelte werden übersprungen. So lässt sich die Liste auch auf einen anderen Rechner umziehen.
+  - einzelne Läufe löschen (z. B. unpassende Namen) und alle Läufe löschen.
+- Die Messe-Version braucht kein Internet: three.js (MIT) liegt als `messe/three.min.js` daneben, die Schriften Barlow, Barlow Condensed und Lilita One (SIL Open Font License) stecken in der HTML-Datei.
+- Die Funksprüche der Zentrale (`messe/ansagen.js`) sind mit der medien-werkstatt am PC erzeugt (Qwen3-TTS, Stimme „kumpel“). Fehlt die Datei, läuft das Spiel ohne Ansagen.
+
+Tipp: Am Ende jedes Messetags die Sicherung herunterladen. Browserdaten löschen oder ein anderes Browserprofil bedeutet sonst eine leere Liste.
+
 ## Technik
 
 - Reines HTML, CSS und JavaScript in einer Datei

@@ -23,4 +23,6 @@ Eine einzige Zahl ist leicht zu vergleichen und passt zum Thema „so schnell wi
 
 ## Verlauf
 
+- 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel
+  > Notiz: Normales Spiel unverändert; Messe summiert zwei Aufträge (siehe #7)
 - 2026-10-03 · v1 entschieden · Manuel

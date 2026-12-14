@@ -10,6 +10,10 @@ ohne Build-Schritt.
 ## Befehle
 
 - Starten: `Ablesetour-Desktop.html` im Browser öffnen.
+- Messe-Version: `messe/Ablesetour-Messe.html` öffnen (eigener Ablauf mit Bestenliste,
+  siehe README „Messe-Version“). Sie ist eine Kopie der Desktop-Datei mit eigenen
+  Änderungen; Spielkorrekturen bei Bedarf in beiden Dateien nachziehen.
+- Test-Zugang: `?test` an die URL hängen, dann liegt der Spielzustand unter `window.__T`.
 
 ## Regeln
 
