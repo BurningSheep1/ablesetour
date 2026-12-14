@@ -23,5 +23,7 @@ Freizügig und kurz; wer möchte, darf das Spiel weitergeben und verändern.
 ## Verlauf
 
 - 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel
+  > Notiz: Lizenz unverändert
+- 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel
   > Notiz: Lizenz bleibt MIT; nur Hinweise auf three.js (MIT) und Schriften (OFL) ergänzt
 - 2026-10-12 · v1 entschieden · Manuel

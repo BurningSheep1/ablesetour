@@ -27,4 +27,6 @@ Beim ersten Start braucht das Spiel eine Internetverbindung. Die Version ist fes
 
 ## Verlauf
 
+- 2026-12-14 · Code geprüft: README.md (1 + nicht committet) · Manuel
+  > Notiz: README: nur Grafik-Hinweis; Desktop lädt weiter vom Netz
 - 2026-10-03 · v1 entschieden · Manuel

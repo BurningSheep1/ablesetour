@@ -26,4 +26,6 @@ Grafiken, Icons und Texturen werden im Code erzeugt (SVG-Pfade, Canvas), Töne �
 
 ## Verlauf
 
+- 2026-12-14 · Code geprüft: README.md (1 + nicht committet) · Manuel
+  > Notiz: README: nur Grafik-Hinweis zur Messe-Version
 - 2026-10-03 · v1 entschieden · Manuel

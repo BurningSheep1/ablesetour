@@ -15,7 +15,7 @@ Wie wird die Messe-Fassung (feste Tour aus Fahrt und Haus, Bestenliste, Kiosk-Be
 
 ## Entscheidung
 
-Eigene Datei messe/Ablesetour-Messe.html als Kopie von Ablesetour-Desktop.html mit eigenen Änderungen. Die Tour sind zwei eigene Einträge in LEVELS (messe:true): die kurze Anfahrt (3x3-Stadt, ein Blitzer, ein Zebrastreifen) und Lindenweg 4. Gewertet wird die Summe beider Teile, Rang aus der Summe der Zeitschwellen. Die Messe-Fassung läuft ohne Internet: three.js r128 liegt als messe/three.min.js daneben (CDN nur als Rückfall), die Schriften sind als base64 in die HTML-Datei eingebettet, Ansagen in messe/ansagen.js.
+Eigene Datei messe/Ablesetour-Messe.html als Kopie von Ablesetour-Desktop.html mit eigenen Änderungen. Die Tour sind zwei eigene Einträge in LEVELS (messe:true): die kurze Anfahrt (3x3-Stadt, ein Blitzer, ein Zebrastreifen) und Lindenweg 4. Gewertet wird die Summe beider Teile, Rang aus der Summe der Zeitschwellen. Die Messe-Fassung läuft ohne Internet: three.js r128 liegt als messe/three.min.js daneben (bewusst ohne CDN-Rückfall), die Schriften sind als base64 in die HTML-Datei eingebettet, Ansagen in messe/ansagen.js.
 
 ## Begründung
 

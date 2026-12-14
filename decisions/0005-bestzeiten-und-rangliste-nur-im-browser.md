@@ -28,5 +28,7 @@ Ranglisten gelten nur pro Gerät und Browser und gehen beim Löschen der Browser
 ## Verlauf
 
 - 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel
+  > Notiz: Speicherung unverändert
+- 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel
   > Notiz: Normales Spiel speichert unverändert; Messe-Speicher in #8
 - 2026-10-20 · v1 entschieden · Manuel
