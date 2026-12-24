@@ -23,6 +23,8 @@ Eine einzige Zahl ist leicht zu vergleichen und passt zum Thema „so schnell wi
 
 ## Verlauf
 
+- 2026-12-23 · Code geprüft: README.md (nicht committet) · Manuel
+  > Notiz: Nur Grafik der Messe-Version und README ergänzt
 - 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel
   > Notiz: README: nur Messe-Abschnitt (keine Ränge) geändert, Desktop-Version unverändert
 - 2026-12-14 · Code geprüft: README.md (nicht committet) · Manuel

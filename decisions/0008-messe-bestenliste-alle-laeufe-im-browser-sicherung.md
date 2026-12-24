@@ -31,6 +31,8 @@ CSV-Export (in Excel je nach Ländereinstellung unlesbar, Umlaute); reines JSON 
 
 ## Verlauf
 
+- 2026-12-23 · Code geprüft: messe/Ablesetour-Messe.html (nicht committet) · Manuel
+  > Notiz: Bestenliste unverändert, nur Grafik
 - 2026-12-14 · bestätigt nach Änderung von #7 v2 · Manuel
   > Notiz: Ränge spielen für die Speicherung keine Rolle
 - 2026-12-14 · Code geprüft: messe/Ablesetour-Messe.html (nicht committet) · Manuel

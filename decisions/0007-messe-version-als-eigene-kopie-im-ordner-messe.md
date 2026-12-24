@@ -31,6 +31,8 @@ Messe-Modus per Schalter in der Desktop-Datei (vermischt Kiosk-Logik mit dem nor
 
 ## Verlauf
 
+- 2026-12-23 · Code geprüft: messe/ (nicht committet) · Manuel
+  > Notiz: Weiter ein Ordner ohne Internet, drei Teile mehr (modelle.js, three-gltf.js, modelle/)
 - 2026-12-14 · v2 neu entschieden · Manuel
   > vorher (v1): Eigene Datei messe/Ablesetour-Messe.html als Kopie von Ablesetour-Desktop.html mit eigenen Änderungen. Die Tour sind zwei eigene Einträge in LEVELS (messe:true): die kurze Anfahrt (3x3-Stadt, ein Blitzer, ein Zebrastreifen) und Lindenweg 4. Gewertet wird die Summe beider Teile, Rang aus der Summe der Zeitschwellen. Die Messe-Fassung läuft ohne Internet: three.js r128 liegt als messe/three.min.js daneben (bewusst ohne CDN-Rückfall), die Schriften sind als base64 in die HTML-Datei eingebettet, Ansagen in messe/ansagen.js.
   > Begründung: Am Messestand ist das WLAN unzuverlässig, und das normale Spiel mit 13 Aufträgen soll unverändert bleiben. Eine Kopie lässt sich frei auf den Stand zuschneiden (Startbildschirm mit Bestenliste, Leerlauf-Rücksprung, Verwaltung).
